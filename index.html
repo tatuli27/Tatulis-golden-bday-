@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tatuli's Golden Bday</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- FIREWORKS CANVAS -->
+    <canvas id="fireworks" class="hidden"></canvas>
+
+    <main class="container">
+
+        <!-- ENVELOPE SCREEN -->
+        <section id="envelope-screen">
+
+            <p class="small-title">
+                A SPECIAL INVITATION
+            </p>
+
+            <div class="envelope" onclick="openInvitation()">
+
+                <!-- LETTER INSIDE ENVELOPE -->
+                <div class="letter">
+                    <div class="letter-title">
+                        <span>TATULI'S</span>
+                        <strong>GOLDEN BDAY</strong>
+                        <small>27 DECEMBER</small>
+                    </div>
+                </div>
+
+                <!-- ENVELOPE DESIGN -->
+                <div class="envelope-back"></div>
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+
+                <!-- GOLD SEAL -->
+                <div class="envelope-seal">27</div>
+
+            </div>
+
+            <p class="open-text">
+                OPEN YOUR INVITATION
+            </p>
+
+        </section>
+
+
+        <!-- MAIN INVITATION -->
+        <section id="invitation" class="hidden">
+
+            <p class="small-title">
+                YOU ARE CORDIALLY INVITED TO
+            </p>
+
+            <h1>
+                CHAPTER <span>27</span>
+            </h1>
+
+            <div class="gold-line"></div>
+
+            <!-- BIRTHDAY MESSAGE -->
+            <p class="birthday-text">
+                27 წლის გავხდი.<br>
+                შეყვარებული კიდევ არ მყავს.<br>
+                სანერვიულო არ არის,<br>
+                <strong>დალევის მიზეზი გვაქვს. 🥂</strong>
+            </p>
+
+            <div class="gold-line"></div>
+
+
+            <!-- PARTY DETAILS -->
+            <div class="details">
+                <p>27 DECEMBER</p>
+                <p>20:00</p>
+                <p>CHERRY GARDEN</p>
+                <p>RUSTAVI</p>
+            </div>
+
+            <div class="gold-line"></div>
+
+
+            <!-- DRESS CODE -->
+            <div class="dress-code">
+
+                <p class="dress-label">
+                    IMPORTANT — DRESS CODE
+                </p>
+
+                <h2>
+                    BURGUNDY · BLACK · GOLD
+                </h2>
+
+                <div class="dress-colors">
+                    <span class="color burgundy"></span>
+                    <span class="color black"></span>
+                    <span class="color gold"></span>
+                </div>
+
+                <h3>
+                    ONLY THESE THREE COLORS
+                </h3>
+
+                <p class="dress-note">
+                    გთხოვთ, შეარჩიოთ სამოსი მხოლოდ მითითებულ ფერებში.
+                </p>
+
+                <p class="dress-motto">
+                    DRESS TO IMPRESS.
+                </p>
+
+            </div>
+
+
+            <div class="gold-line"></div>
+
+            <h2>ARE YOU COMING?</h2>
+
+
+            <!-- RSVP FORM -->
+            <form id="rsvpForm">
+
+                <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    placeholder="სახელი"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    placeholder="გვარი"
+                    required
+                >
+
+                <select
+                    id="attendance"
+                    name="attendance"
+                    required
+                >
+                    <option value="" disabled selected>
+                        მოხვალ?
+                    </option>
+
+                    <option value="yes">
+                        რა თქმა უნდა, მოვდივარ!
+                    </option>
+
+                    <option value="no">
+                        სამწუხაროდ, ვერ მოვდივარ
+                    </option>
+
+                </select>
+
+
+                <!-- PLUS ONE -->
+                <div id="plusOneBox" class="hidden">
+
+                    <input
+                        type="text"
+                        id="plusOne"
+                        name="plusOne"
+                        placeholder="თანმხლები პირის სახელი (არასავალდებულო)"
+                    >
+
+                </div>
+
+
+                <button type="submit">
+                    SEND RSVP
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- THANK YOU SCREEN -->
+        <section id="successScreen" class="hidden">
+
+            <p class="small-title">
+                CHAPTER 27
+            </p>
+
+            <h1>
+                THANK <span>YOU!</span>
+            </h1>
+
+            <div class="gold-line"></div>
+
+            <h2 id="guestGreeting">
+                SEE YOU SOON!
+            </h2>
+
+            <p class="birthday-text">
+                შენი პასუხი მიღებულია.<br>
+                ახლა კი დროა, აღვნიშნოთ!
+            </p>
+
+            <p class="dress-motto">
+                LET'S MAKE IT A NIGHT TO REMEMBER.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

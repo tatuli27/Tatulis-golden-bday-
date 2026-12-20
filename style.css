@@ -1,0 +1,521 @@
+
+/* =====================================
+   CHAPTER 27 — LUXURY BURGUNDY EDITION
+   Colors: Burgundy / Black / Metallic Gold
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #d4af67;
+    --gold-light: #fff0bd;
+    --burgundy: #711c38;
+    --deep-wine: #260914;
+    --black: #080808;
+    --cream: #f3e8dc;
+    --muted: #c9aeb5;
+}
+
+/* PAGE */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            ellipse at top,
+            #52172c 0%,
+            #260914 48%,
+            #080508 100%
+        );
+    color: var(--cream);
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 55px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* METALLIC GOLD TEXT */
+
+.small-title,
+h1 span,
+h2,
+.open-text,
+.dress-label,
+.dress-code h3,
+.dress-motto {
+    background: linear-gradient(
+        110deg,
+        #8f682f 0%,
+        #f8e6a9 22%,
+        #bd9146 42%,
+        #fff0bd 58%,
+        #a87932 78%,
+        #f4d995 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 12px rgba(212, 175, 103, 0.12);
+}
+
+.small-title {
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+/* ENVELOPE */
+
+#envelope-screen {
+    width: 100%;
+}
+
+.envelope {
+    width: 300px;
+    height: 190px;
+    margin: 0 auto;
+    position: relative;
+    cursor: pointer;
+    perspective: 900px;
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        145deg,
+        #65172f,
+        #260914
+    );
+    border: 1px solid var(--gold);
+    z-index: 1;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 85%;
+    left: 5%;
+    bottom: 5%;
+    background: var(--cream);
+    color: var(--burgundy);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 12px;
+    font-size: 34px;
+    z-index: 2;
+    transition: transform 0.9s ease;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        #8b2948,
+        #4b1025 55%,
+        #260914
+    );
+    border: 1px solid rgba(212, 175, 103, 0.45);
+    clip-path: polygon(
+        0 0,
+        50% 65%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        #a43b59,
+        #681a35 55%,
+        #3a0c20
+    );
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 58%
+    );
+    transform-origin: top center;
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+/* OPENING ANIMATION */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .letter {
+    transform: translateY(-105px);
+}
+
+/* GOLD WAX SEAL */
+
+.envelope-seal {
+    position: absolute;
+    z-index: 5;
+    width: 66px;
+    height: 66px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -10%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #4a1823;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+
+    background: radial-gradient(
+        circle at 32% 25%,
+        #fff0bd 0%,
+        #dfbd76 25%,
+        #b8873e 58%,
+        #795020 100%
+    );
+
+    border: 2px solid #f4dfaa;
+
+    box-shadow:
+        0 0 0 3px rgba(212, 175, 103, 0.22),
+        0 4px 12px rgba(0, 0, 0, 0.45),
+        inset 0 2px 5px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 6px rgba(75, 35, 10, 0.35);
+
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.envelope.open .envelope-seal {
+    opacity: 0;
+    transform: translate(-50%, -10%) scale(0.5);
+    pointer-events: none;
+}
+
+.open-text {
+    margin-top: 65px;
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+/* INVITATION AND THANK YOU */
+
+#invitation,
+#successScreen {
+    width: 100%;
+    animation: appear 0.9s ease;
+}
+
+h1 {
+    font-size: 43px;
+    letter-spacing: 4px;
+    margin: 15px 0;
+    font-weight: normal;
+    color: var(--cream);
+}
+
+h2 {
+    letter-spacing: 3px;
+    font-size: 19px;
+    font-weight: normal;
+}
+
+h3 {
+    color: var(--cream);
+    letter-spacing: 3px;
+    font-size: 15px;
+}
+
+.gold-line {
+    width: 90px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d4af67,
+        #fff0bd,
+        #d4af67,
+        transparent
+    );
+    margin: 25px auto;
+}
+
+/* BIRTHDAY MESSAGE */
+
+.birthday-text {
+    line-height: 2;
+    font-size: 17px;
+    margin: 25px 0;
+    color: var(--cream);
+}
+
+.birthday-text strong {
+    color: var(--gold-light);
+}
+
+/* EVENT DETAILS */
+
+.details {
+    margin: 25px 0;
+    line-height: 1.9;
+    letter-spacing: 3px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* DRESS CODE */
+
+.dress-code {
+    width: 100%;
+    margin: 35px 0;
+    padding: 25px 12px;
+    border: 1px solid var(--gold);
+    background: linear-gradient(
+        145deg,
+        #3b1021,
+        #210912
+    );
+    text-align: center;
+    box-shadow: 0 0 20px rgba(212, 175, 103, 0.08);
+}
+
+.dress-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.dress-code h2 {
+    font-size: 19px;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.dress-colors {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.color {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+}
+
+.burgundy {
+    background: #711c38;
+}
+
+.black {
+    background: #080808;
+}
+
+.gold {
+    background: #c6a16b;
+}
+
+.dress-code h3 {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.dress-note {
+    color: var(--cream);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.dress-motto {
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 20px;
+}
+
+/* RSVP FORM */
+
+#rsvpForm {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+input,
+select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #89506a;
+    border-radius: 2px;
+    background: rgba(25, 5, 13, 0.8);
+    color: var(--cream);
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--gold);
+}
+
+input::placeholder {
+    color: #b99ba6;
+}
+
+select option {
+    background: var(--deep-wine);
+    color: var(--cream);
+}
+
+/* GOLD BUTTON */
+
+button {
+    padding: 16px;
+    background: linear-gradient(
+        110deg,
+        #a87932,
+        #f3d995,
+        #bd9146,
+        #f8e6a9
+    );
+    color: #260914;
+    border: 1px solid #f4dfaa;
+    font-size: 13px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(212, 175, 103, 0.16);
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(
+        110deg,
+        #f8e6a9,
+        #d4af67,
+        #fff0bd
+    );
+    transform: translateY(-2px);
+}
+
+/* SCREEN ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FIREWORKS CANVAS */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 380px) {
+    .container {
+        padding: 40px 18px;
+    }
+
+    .envelope {
+        width: 260px;
+        height: 165px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .dress-code h2 {
+        font-size: 16px;
+    }
+}
+/* GOLDEN BIRTHDAY LETTER */
+
+.letter {
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background: linear-gradient(145deg, #fffaf0, #ead9b8);
+    border: 1px solid #c6a16b;
+    box-shadow: inset 0 0 15px rgba(160, 115, 45, 0.15);
+}
+
+.letter-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: #8f682f;
+    text-align: center;
+    font-family: Georgia, serif;
+}
+
+.letter-title span {
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.letter-title strong {
+    font-size: 19px;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #9b702e, #f2d58c, #a87932);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.letter-title small {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #8f682f;
+}
